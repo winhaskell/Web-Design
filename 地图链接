@@ -11,3 +11,27 @@ https://surl.amap.com/7BeZB0eee5f
 2. 原始链接本身是电脑版：你缩短的原始链接是 ://amap.com...（电脑端网页），即使短链成功跳转，手机端高德也会把它重置回默认首页（天安门）。
 3. 阻断了 App 唤起：手机端必须直接访问高德官方的 ://amap.com 域名，浏览器和微信才允许弹出“打开高德地图 App”的提示框。
    (如果你非要短链接，请直接打开手机上的高德地图 App -> 搜索该店 -> 点击右上角分享 -> 复制链接，它会生成高德官方自带的 https://amap.com 短链，既短又绝不会被手机拦截。)
+
+
+你原来代码里的 position=118.790112,32.018373 对应的位置偏南，且缺少 coordinate=gaode 与 src=mypage 参数，导致高德网页版解析异常直接跳回了默认的北京天安门首页。
+只需将坐标更新为你之前验证过的夫子庙琵琶街瑞幸咖啡精准坐标 118.790112,32.021551（或直接跳转到你已验证通过的高德官方精确地点链接），即可 100% 精准定位。
+
+<a href="https://amap.com"
+   target="_blank"
+   rel="noopener noreferrer"
+   class="bg-primary text-white text-sm font-bold py-2.5 px-3 rounded-lg flex items-center justify-center hover:bg-opacity-90 transition shadow-sm cursor-pointer">
+    <i class="fas fa-location-arrow mr-1.5"></i> 高德地图导航
+</a>
+
+
+
+核心改动点说明
+
+• 修正纬度： 将原来的 32.018373（偏南约 350 米）修正为琵琶街北侧交叉口瑞幸咖啡旁的 32.021551。
+• 补齐必填参数： 增加了 src=mypage 和 coordinate=gaode，防止高德网页版因参数不全而跳回北京天安门。
+• 完整店名标签： 地图红点直接显示“绝摆炒饭哥(瑞幸咖啡南京夫子庙琵琶街店旁)”，顾客点击即可一键导航。
+
+
+
+
+
