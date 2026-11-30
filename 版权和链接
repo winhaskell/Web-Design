@@ -1,0 +1,10 @@
+      <div class="copy-line">
+        <div>© 2026 南京市秦淮区图书馆 版权所有 | 苏ICP备XXXXXXXX号 </div>
+        <div style="margin-top:6px;opacity:0.9;">
+          设计与开发：<a href="javascript:void(0)"
+            onclick="var u=['h','t','t','p',':','/','/','c','h','e','n','m','u','j','u','n','.','c','n'].join('');window.open(u,'_blank')"
+            onmouseover="this.style.textDecoration='underline';this.style.color='#F3D9B1'"
+            onmouseout="this.style.textDecoration='none';this.style.color='inherit'"
+            style="cursor:pointer;font-weight:600;transition:0.2s;">Alan Chen</a>
+        </div>
+      </div>
