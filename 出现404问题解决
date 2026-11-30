@@ -1,0 +1,39 @@
+出现 404 Not Found 页面，说明 GitHub 服务器已经连通，但没有在指定路径找到网页文件。
+
+通常只需检查以下 4 个设置 即可立刻解决：
+
+1. 检查仓库的 GitHub Pages 是否已开启（最常见）
+
+新建的仓库默认不开启网页托管：
+• 打开你的 QinhuaiLibrary 仓库页面，点击顶部的 Settings（设置）。
+• 在左侧菜单栏点击 Pages。
+• 在 Build and deployment 下的 Branch（分支） 中，
+  把 None 改为 main（如果你上传时分支叫 master 就选 master），右侧文件夹保持 / (root)，然后点击 Save。
+• 保存后等待 1～2 分钟，刷新该页面，顶部出现 Your site is live at https://github.io 即代表生效。
+
+2. 检查仓库是否为 Public（公开）
+
+• 免费版 GitHub 账号的 Private（私有） 仓库无法开启 GitHub Pages，访问会直接报 404。
+• 如果仓库名旁边显示 Private，请进入 Settings -> General -> 拉到最底部 Danger Zone -> Change repository visibility，将其改为 Public。
+
+3. 检查 index.html 的位置与大小写
+
+• 进入仓库的代码主页（Code），确认 index.html（必须全小写）直接放在仓库的最外层根目录下，而不是套在 qinhuai-library/ 子文件夹里面。
+• 正确的仓库根目录结构应该是直接看到：index.html、css/、js/、images/。
+
+4. 检查网址大小写与末尾斜杠
+
+• GitHub Pages 路径严格区分大小写，请确认你的仓库名称拼写与大小写完全是 QinhuaiLibrary。
+• 建议访问时加上 https:// 和末尾斜杠：https://github.io。
+
+按照这 4 步检查完仓库的 Pages 分支设置和根目录文件结构后，刷新。
+
+
+
+
+
+
+
+
+
+
