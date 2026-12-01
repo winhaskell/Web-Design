@@ -1,0 +1,42 @@
+电脑和手机打开界面不一样，而且手机缺失了导航条。
+
+电脑和手机界面不同是正常的响应式设计，而手机端“导航消失”是因为导航栏被折叠进了右上角的汉堡菜单图标（☰），
+且该图标可能因缺少图标字体文件（bootstrap-icons）或 JS 脚本未加载而隐身/失效了。
+ 
+在屏幕宽度小于 1200px（手机和平板）时，它会自动隐藏横向文字导航，只保留右上角的一个三横线小图标。 
+(https://chenmujun.com/DejiEdu2/index.html#:~:text=We%20are%20team%20of%20talented%20designers%20making%20websites%20with%20Bootstrap)
+
+手机端导航“消失”的 2 个常见原因
+
+1. 图标字体未加载（隐身了）： 手机端菜单按钮依赖 <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>。
+   如果服务器 DejiEdu2/assets/vendor/bootstrap-icons/ 文件夹没上传完整，这个按钮就会变成透明空白，让人以为导航没了。
+   
+2. JS 脚本路径不对（点不动）： 点击菜单展开全屏导航依赖底部的 assets/js/main.js，如果路径报错，点右上角也没反应。
+
+
+----------------------------------------------------------------------------------------------------------------
+
+30 秒彻底解决手机端导航显示问题
+
+你可以直接在 DejiEdu2/index.html 中按下面两步检查并加固：
+
+第一步：确认 assets 文件夹已完整上传
+
+登录你的服务器，检查 DejiEdu2/ 目录下是否同时存在这 3 个关键文件（大小写必须完全一致）：
+• assets/vendor/bootstrap-icons/bootstrap-icons.css（负责显示 ☰ 图标）
+• assets/css/main.css（负责手机端全屏弹窗菜单样式）
+• assets/js/main.js（负责点击展开/关闭菜单）
+
+第二步：给手机菜单按钮加上“防隐身文字保底”（强烈推荐）
+
+打开 DejiEdu2/index.html，按 Ctrl + F 搜索 mobile-nav-toggle，把原来那一行 <i class="mobile-nav-toggle ..."></i> 
+替换成下面这行（即使图标库加载失败，手机端右上角也会清晰显示一个带边框的 ☰ 菜单 按钮）：
+html
+
+<i class="mobile-nav-toggle d-xl-none bi bi-list" style="font-style:normal;font-size:22px;padding:4px 10px;border:1px solid 
+#cbd5e1;border-radius:6px;margin-left:10px;cursor:pointer;">☰</i>
+
+Use code with caution.
+
+
+
