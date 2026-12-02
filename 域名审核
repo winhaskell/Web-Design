@@ -1,0 +1,72 @@
+域名实名审核
+
+这是工信部和中国互联网络信息中心（CNNIC）对所有新注册域名的法定实名核验流程，属于必经步骤。
+
+审核时间预估
+
+• 正常情况（最快）： 如果你是白天工作时间提交的实名信息，通常 1～3 小时内就会自动通过。
+• 最慢情况： 一般不会超过 1 个工作日（24 小时）。
+
+把 阿里云云解析 DNS 和 GitHub Pages 的绑定配置好（等实名一通过，域名就会自动生效）：
+
+1. 在阿里云【云解析 DNS -> 域名解析】里提前添加以下解析记录：
+	• CNAME 记录： 主机记录填 www，记录值填 winhaskell.github.io
+	• A 记录（共 4 条，确保不加 www 也能直接打开）： 主机记录填 @，记录值分别填 GitHub 官方的 4 个 IP：
+		• 185.199.108.153
+		• 185.199.109.153
+		• 185.199.110.153
+		• 185.199.111.153
+
+2. 在 GitHub 仓库里：
+	• 进入仓库的 Settings -> Pages -> Custom domain，填入 www.njdejiedu.cn（或 njdejiedu.cn）并点击 Save。
+    等一会刷新阿里云域名列表，看到状态变成 “正常 / 已实名” 后，浏览器直接输入 njdejiedu.cn 就能打开了。
+
+
+The custom domain `njdejiedu.cn/` is not properly formatted. 
+See https://docs.github.com/articles/troubleshooting-custom-domains/#github-repository-setup-errors for more information.
+
+去掉末尾的斜杠 / 即可！
+GitHub Pages 报错 The custom domain njdejiedu.cn/ is not properly formatted 是因为你输入框末尾多了一个 /。
+
+去掉末尾的斜杠 / 即可！
+GitHub Pages 报错 The custom domain njdejiedu.cn/ is not properly formatted 是因为你输入框末尾多了一个 /。
+
+解决步骤
+1. 回到 GitHub 仓库的 Settings -> Pages -> Custom domain 输入框。
+2. 把里面的 njdejiedu.cn/ 改成纯域名：njdejiedu.cn（或者 www.njdejiedu.cn，千万不要带 http://、https:// 或末尾的 /）。
+3. 点击 Save 保存，GitHub 就会立刻开始进行 DNS 检查并自动生成 SSL 证书。
+
+(注：等你的阿里云域名实名审核通过且 DNS 解析生效后，下方的 Enforce HTTPS 勾选框也会变为可勾选状态，记得勾上让网站启用安全加密访问。)
+去掉末尾的斜杠并点击 Save 后，GitHub Pages 页面上是否已经开始正常显示 DNS 检查进度了？
+
+
+改正后，显示了DNS check unsuccessful
+
+Both njdejiedu.cn and its alternate name are improperly configured
+Domain's DNS record could not be retrieved. For more information, see documentation (InvalidDNSError).
+
+是的，原因非常明确：你的域名目前还在“注册局实名审核中”，审核通过前域名处于注册局锁定（ServerHold）状态，
+全球 DNS 系统还查询不到你的解析记录，所以 GitHub 暂时报 InvalidDNSError。
+
+
+
+1. 耐心等待注册局审核完成：
+	• 通常需要 1～6 小时（白天提交一般几小时内就能通过）。
+	• 你可以每隔一两小时刷新一下阿里云的 域名列表，看到状态从“注册局审核中”变成 “正常”（或“已实名”）就说明解锁生效了。
+
+2. 审核通过后的确认操作：
+	• 确保阿里云 云解析 DNS 里已经填好了 www 的 CNAME 记录（winhaskell.github.io）和 @ 的 4 条 GitHub 官方 A 记录。
+	• 实名审核通过后等待约 10～30 分钟，回到 GitHub 仓库的 Settings -> Pages，点击域名旁边的 “Check again” 重新检查，
+    就会变成绿色对勾 ✅ DNS check successful，随后就可以直接用 njdejiedu.cn 访问得骥教育官网了。
+
+
+
+
+
+
+
+
+
+
+
+
