@@ -34,4 +34,40 @@ https://surl.amap.com/7BeZB0eee5f
 
 
 
+由于无法确认该网站具体接收的链接或参数格式。不过，从你提供的高德地图链接中可以提取出核心
+门店 ID（B0L0JYFX1U）与视野范围坐标，并转换为网页通用的标准嵌入与跳转格式。
+
+1. 从链接中提取的核心信息
+
+你的原始链接中包含以下关键参数：
+• 门店名称：瑞幸咖啡(南京夫子庙琵琶街店)
+• 高德 POI ID：B0L0JYFX1U
+• 视野边界坐标（geoobj）：西南角 118.785604, 32.014136 至东北角 118.795592, 32.019257（视野中心点约为 118.790598, 32.016697）。
+注：该参数代表当时屏幕的地图视野范围，而非门店的精确单点坐标。
+
+2. 常见网页放链接的修改方式
+
+一般网站放置高德地图，通常使用以下三种形式之一：
+
+• 方式一：改为简洁的官方标准跳转链接（推荐用于超链接/按钮）
+原始网页端搜索链接较长，可精简为高德开放平台 URI API的标准单点标注格式，在手机端还能自动提示唤起高德 App：text
+https://uri.amap.com/marker?position=118.790598,32.016697&name=瑞幸咖啡(南京夫子庙琵琶街店)&callnative=1
+Use code with caution.
+(建议：在高德坐标拾取器中核对并替换 position= 后的精确经纬度，以消除视野中心点的偏差。)
+
+• 方式二：使用精简版高德详情页链接
+如果网站后台要求填写高德网页版 URL，可去掉多余的搜索追踪参数，保留核心 POI ID：text
+https://www.amap.com/place/B0L0JYFX1U
+Use code with caution.
+
+• 方式三：网页内嵌小地图（iframe 代码）
+如果需要在页面中直接显示可交互的地图卡片，可使用 HTML iframe 标签嵌入上述 URI 链接： [1] (https://lbs.amap.com/api/uri-api/gettingstarted), [2] (https://lbs.amap.com/api/uri-api)
+html
+<iframe src="https://amap.com" width="100%" height="400" frameborder="0"></iframe>
+Use code with caution.
+
+
+
+
+
 
